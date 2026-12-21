@@ -1,0 +1,1 @@
+{% extends 'base.html' %}{% block content %}<a class="back" href="{% url 'news' %}">← Новости</a><h1>{{ item.title }}</h1><p class="muted">{{ item.created_at|date:'d.m.Y' }}</p><div class="article-text">{{ item.body|linebreaks }}</div>{% endblock %}

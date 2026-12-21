@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+*.sqlite3
+media/
+staticfiles/
+.env
+accounts.txt
+*.sqlite3-*
+*.log
+.env.*
+.idea/

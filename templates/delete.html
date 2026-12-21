@@ -1,0 +1,1 @@
+{% extends 'base.html' %}{% block content %}<h1>Удаление публикации</h1><p>Удалить «{{ publication.title }}»? Это действие нельзя отменить.</p><form method="post" class="button-row">{% csrf_token %}<button type="submit" class="button">Удалить</button><a href="{% url 'dashboard' %}">Отмена</a></form>{% endblock %}

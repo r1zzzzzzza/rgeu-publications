@@ -1,0 +1,1 @@
+{% extends 'auth_base.html' %}{% block content %}<h1>Ссылка недействительна</h1><p>Ссылка устарела, уже использована или введена неверно.</p><a class="button" href="{% url 'resend' %}">Отправить повторно</a> <a href="{% url 'login' %}">Войти</a>{% endblock %}

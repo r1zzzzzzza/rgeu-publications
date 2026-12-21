@@ -1,0 +1,13 @@
+{% extends 'base.html' %}{% block title %}{{ publication.title }}{% endblock %}{% block content %}<a class="back" href="{% url 'catalog' %}">← Назад к каталогу</a><h1>{{ publication.title }}</h1><div class="detail-grid"><div class="document-preview" aria-hidden="true">▤</div><div><dl class="metadata">{% if publication.journal %}<dt>Издание</dt><dd>{{ publication.journal }}</dd>{% endif %}
+{% if publication.kind == 'article' %}<dt>Журнал в перечне ВАК</dt><dd>{{ publication.get_vak_display|default:"Нет данных" }}</dd>
+<dt>Статья в РИНЦ</dt><dd>{{ publication.get_rinc_display|default:"Нет данных" }}</dd>{% endif %}<dt>Год издания</dt><dd>{{ publication.year }}</dd><dt>Тип публикации</dt><dd>{{ publication.get_kind_display }}</dd>{% if publication.status != 'published' %}<dt>Статус</dt><dd>{{ publication.get_status_display }}</dd>{% endif %}</dl>{% if publication.source %}<a class="button" href="{{ publication.source }}">Открыть источник</a>{% endif %}{% if publication.file %}<a class="button" href="{% url 'download' publication.pk %}">↓ Скачать файл</a>{% endif %}</div></div> 
+<section class="authors">
+  <h2>{% if authors|length == 1 and not more_authors %}Автор{% else %}Авторы{% endif %}</h2>
+  <ul class="author-list">
+    {% for name, department, position in authors %}
+      <li><strong>{{ name }}</strong>{% if position %} <span>· {{ position }}</span>{% endif %}{% if department %} · {{ department.faculty.get_branch_display }} · {{ department.faculty }} · Кафедра «{{ department }}»{% endif %}</li>
+    {% endfor %}
+    {% if more_authors %}<li class="muted">И другие авторы</li>{% endif %}
+  </ul>
+</section>
+{% if publication.abstract %}<h2>Аннотация</h2><div class="article-text">{{ publication.abstract|linebreaksbr }}</div>{% endif %}{% endblock %}

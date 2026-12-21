@@ -1,0 +1,1 @@
+{% extends 'base.html' %}{% block content %}<h1>Сообщения преподавателей</h1>{% for u in users %}<article class="card-flat"><a href="{% url 'chat_thread' u.pk %}">{{ u.get_full_name|default:u.username }} — {{ u.email }}</a></article>{% empty %}<p>Нет обращений.</p>{% endfor %}{% endblock %}
